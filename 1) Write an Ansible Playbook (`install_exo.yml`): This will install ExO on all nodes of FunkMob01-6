@@ -1,0 +1,6 @@
+---
+- hosts: funkmob[0:5] # assuming you have defined the group 'funkmob' in your ansible inventory file with 7 machines (FunkMob01 to FunkMob02 and mothership)
+  become: yes  
+  tasks:   
+     - name: Copy exo package from repository into /opt/exo on all nodes.
+       copy: src="/path_to_your_package" dest="/opt/exo/" mode=750 owner=root group=root
