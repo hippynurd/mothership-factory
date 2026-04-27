@@ -1,6 +1,6 @@
 # Mothership Status
 
-Last updated: 2026-04-26
+Last updated: 2026-04-27
 
 ## Summary
 
@@ -8,7 +8,7 @@ Mothership is a rough but usable factory control path. It now has evidence for t
 
 - Installer ISO lane: proven.
 - Clonezilla image restore lane: proven at least once.
-- Raw image deployment lane: likely/probably proven end-to-end for PRISM, with final validation still noted.
+- Raw image deployment lane: PRISM raw deployment is proven to a usable-server level on one real hardware target for console login, SSH, HTTP, and basic Iris chat. Setup-backend/setup-mode integration remains incomplete.
 
 This is not polished. The proof is useful, but the system still needs better capture, promotion, inventory, and verification workflows.
 
@@ -30,11 +30,20 @@ Caveat: final local-boot validation remains rough and hardware-specific.
 
 ### FM05
 
-Status: likely/probably end-to-end proven.
+Status: usable-server proof achieved, with setup integration incomplete.
 
-FM05 used the raw image lane for PRISM. The raw payload write succeeded, remote parked-host finalization worked, and the machine was physically observed at a PRISM login prompt.
+FM05 used the raw image lane for PRISM. The raw payload write succeeded and the machine now runs as a usable PRISM server on real hardware.
 
-Caveat: final validation should still be recorded cleanly before calling the PRISM/raw lane fully closed.
+Current FM05 proof:
+
+- console login works
+- network is up
+- SSH is reachable
+- HTTP is reachable
+- Iris page loads
+- basic Iris chat responds in normal mode
+
+Caveat: setup backend/setup-mode integration is incomplete. The UI currently falls back to normal mode when the setup backend is not detected. Browser-side deeper testing and reboot survival still need confirmation.
 
 ## Operator Safety
 
@@ -54,3 +63,14 @@ Current safe pattern:
 - Verification/finalization workflow.
 - Inventory/catalog.
 - Manual/admin mode for overrides, capture control, and inventory edits.
+
+## PRISM Server Acceptance Checklist
+
+- Boots on real hardware.
+- Usable console login or shell.
+- MOTD/status visible as intended.
+- Network is up.
+- SSH is reachable.
+- Iris/web UI is reachable.
+- Survives reboot.
+- Identifiable from Mothership.

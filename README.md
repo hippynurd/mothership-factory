@@ -10,7 +10,7 @@ The factory system is rough but now has three deployment lane types with real pr
 
 - Installer ISO lane: proven on one target.
 - Clonezilla image restore lane: proven at least once on one target.
-- Raw image deployment lane: likely/probably end-to-end proven for PRISM on one target, with final validation still noted.
+- Raw image deployment lane: PRISM raw deployment is proven to a usable-server level on one real hardware target for console login, SSH, HTTP, and basic Iris chat. Setup-backend/setup-mode integration remains incomplete.
 
 The wording is deliberately conservative. This is not polished product documentation yet.
 

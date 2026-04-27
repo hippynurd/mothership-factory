@@ -1,25 +1,32 @@
 # PRISM Proof Note
 
-Last updated: 2026-04-26
+Last updated: 2026-04-27
 
 ## Current Proof
 
-PRISM raw image deployment through Mothership is likely/probably end-to-end proven on one hardware target.
+PRISM raw image deployment through Mothership is proven to a usable-server level on one hardware target, with setup-backend integration still incomplete.
 
 Observed evidence:
 
 - raw image payload write completed
 - parked-host remote finalization completed
-- target was physically observed at a PRISM login prompt
+- target boots as a PRISM server on real hardware
+- console login works
+- network is up
+- SSH is reachable
+- HTTP is reachable
+- Iris page loads
+- Iris chat responds in normal mode
 
 ## Conservative Interpretation
 
-This is enough to treat the raw lane as a serious working path, but not enough to call the public workflow polished or fully validated.
+This is enough to treat FM05 as a usable-server proof for SSH, HTTP, and basic Iris interaction. It is not enough to claim the full first-boot/setup flow is complete.
 
 Keep saying:
 
-- likely/probably proven
-- final validation still needed
+- raw deploy/write proven on FM05
+- usable-server basics proven on FM05
+- setup-backend/setup-mode integration incomplete
 - rough but real
 
 Avoid saying:
@@ -28,12 +35,13 @@ Avoid saying:
 - fully automated
 - polished
 - generally supported
+- complete setup-mode flow
 
 ## Next Proof Step
 
-Record clean final validation:
+Next proof work:
 
-- confirm target OS identity
-- confirm local boot source
-- confirm expected services or login state
-- record result without rerunning deployment
+- define and validate the setup backend service/API contract
+- make setup mode detectable by the UI
+- preserve known-working console login, SSH, HTTP, and normal Iris chat
+- confirm reboot survival

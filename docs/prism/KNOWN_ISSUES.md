@@ -1,11 +1,14 @@
 # PRISM Known Issues
 
-Last updated: 2026-04-26
+Last updated: 2026-04-27
 
 ## Validation
 
-- FM05 is likely/probably end-to-end proven, but final validation still needs a clean record.
-- Physical observation at a login prompt is useful evidence, but not a complete validation framework.
+- FM05 raw deployment is now proven to a usable-server level for console login, SSH, HTTP, and basic Iris chat on real hardware.
+- Setup backend/setup-mode integration is still incomplete.
+- The UI currently falls back to normal mode when the setup backend is not detected.
+- Browser-side deeper setup/admin testing is still limited.
+- Reboot survival still needs confirmation.
 
 ## Deployment
 
